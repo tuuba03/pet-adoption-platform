@@ -35,6 +35,12 @@ flowchart LR
     API --> Gemini["Gemini API"]
 ```
 
+## Uygulamadan ekran görüntüleri
+
+![İlan listesi ve açık PetAdopt AI sohbet paneli](docs/screenshots/gemini-sohbet.png)
+
+İlan kartından açılan Gemini destekli sohbet panelinin karşılama ekranı. Görseller sentetik ilan ve hesaplarla hazırlandı. [İlan düzenleme ve mesajlaşma ekranları](docs/contributions.md)
+
 ## Çalıştırılabilir örnek
 
 Bu repo, portföy için yazılmış küçük bir ASP.NET Core servisi, sentetik ilanlar ve bunlara yönelik test çalışmaları içerir. Grup uygulamasının tam kaynak kodu özel repoda bulunur. Yerel örnekte REST ile ilan listeleme, filtreleme ve detay sorgulama, SOAP ile de ilan sorgulama çalıştırılabilir.
