@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "Pet Adoption Demo API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5080"
+    }
+  ],
+  "item": [
+    {
+      "name": "API-01 | İlanları listele",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/listings"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Üç sentetik ilan döner', () => {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json()).to.have.lengthOf(3);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-02 | Kedi ilanlarını filtrele",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/listings?species=cat"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Yalnızca kedi ilanları döner', () => {",
+              "    pm.response.to.have.status(200);",
+              "    const listings = pm.response.json();",
+              "    pm.expect(listings).to.have.lengthOf(2);",
+              "    listings.forEach(listing => pm.expect(listing.species).to.equal('cat'));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-03 | İlan detayını aç",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/listings/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('İstenen ilan ve açıklaması döner', () => {",
+              "    pm.response.to.have.status(200);",
+              "    const listing = pm.response.json();",
+              "    pm.expect(listing.id).to.equal(1);",
+              "    pm.expect(listing.description).to.be.a('string').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-04 | Bulunamayan ilanı iste",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/listings/999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Bulunamadı yanıtı ve hata mesajı döner', () => {",
+              "    pm.response.to.have.status(404);",
+              "    pm.expect(pm.response.json().message).to.equal('İlan bulunamadı.');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-05 | Boşluk ve büyük harfle tür filtresi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/listings?species=%20CaT%20"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Boşluk ve büyük harfle tür filtresi', () => {",
+              "    pm.response.to.have.status(200);",
+              "    const listings = pm.response.json();",
+              "    pm.expect(listings).to.have.lengthOf(2);",
+              "    listings.forEach(listing => pm.expect(listing.species).to.equal('cat'));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-06 | Eşleşmeyen tür filtresi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/listings?species=unknown"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Eşleşmeyen tür filtresi', () => {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json()).to.eql([]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-07 | Yalnızca boşluk içeren tür filtresi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/listings?species=%20%20"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Yalnızca boşluk içeren tür filtresi', () => {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json()).to.have.lengthOf(3);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

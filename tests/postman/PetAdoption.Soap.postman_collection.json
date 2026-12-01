@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "Pet Adoption Demo SOAP 1.1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5080"
+    }
+  ],
+  "item": [
+    {
+      "name": "SOAP-01 | İlan bulunur",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const { parseString } = require('xml2js');",
+              "parseString(pm.response.text(), { explicitArray: false }, (error, xml) => {",
+              "    pm.test('SOAP yanıtı ilanı içerir', () => {",
+              "        pm.response.to.have.status(200);",
+              "        pm.expect(pm.response.headers.get('Content-Type')).to.include('text/xml');",
+              "        pm.expect(error).to.equal(null);",
+              "        const listing = xml['soap:Envelope']['soap:Body']['pet:GetListingResponse'];",
+              "        pm.expect(listing['pet:Id']).to.equal('1');",
+              "        pm.expect(listing['pet:Name']).to.equal('Misket');",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          },
+          {
+            "key": "SOAPAction",
+            "value": "\"urn:pet-adoption:demo:listings/GetListing\""
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:pet=\"urn:pet-adoption:demo:listings\">\n  <soap:Body>\n    <pet:GetListing><pet:Id>1</pet:Id></pet:GetListing>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/soap/listings"
+      }
+    },
+    {
+      "name": "SOAP-02 | Bulunamayan ilan SOAP Fault döner",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const { parseString } = require('xml2js');",
+              "parseString(pm.response.text(), { explicitArray: false }, (error, xml) => {",
+              "    pm.test('SOAP Fault istemci hatasını açıklar', () => {",
+              "        pm.response.to.have.status(500);",
+              "        pm.expect(pm.response.headers.get('Content-Type')).to.include('text/xml');",
+              "        pm.expect(error).to.equal(null);",
+              "        const fault = xml['soap:Envelope']['soap:Body']['soap:Fault'];",
+              "        pm.expect(fault.faultcode).to.equal('soap:Client');",
+              "        pm.expect(fault.faultstring).to.equal('İlan bulunamadı.');",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          },
+          {
+            "key": "SOAPAction",
+            "value": "\"urn:pet-adoption:demo:listings/GetListing\""
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:pet=\"urn:pet-adoption:demo:listings\">\n  <soap:Body>\n    <pet:GetListing><pet:Id>999</pet:Id></pet:GetListing>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/soap/listings"
+      }
+    }
+  ]
+}

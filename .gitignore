@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+TestResults/
+*.trx
+node_modules/
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
+uploads/
