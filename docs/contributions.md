@@ -28,4 +28,4 @@ Sohbet paneli açıldığında karşılama metni seçili ilanın adını göster
 
 ## Ekip çalışması
 
-Proje bir ekip çalışmasıydı. Geliştirme görevlerini Kanban tabanlı Agile çalışma düzeninde takip ettik. [README](../README.md), uygulamanın genel kapsamını ve portföy için hazırladığım çalıştırılabilir örneği gösteriyor.
+Projeyi ekip olarak Kanban tabanlı Agile çalışma düzeninde yürüttük. Geliştirme görevlerini Jira üzerinden takip ettik. [README](../README.md), uygulamanın genel kapsamını ve portföy için hazırladığım çalıştırılabilir örneği gösteriyor.

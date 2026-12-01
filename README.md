@@ -9,7 +9,7 @@ C# ve ASP.NET Core ile ekip olarak geliştirdiğimiz web tabanlı hayvan sahiple
 - **Kullanıcı ve sahiplendirme akışları.** Kullanıcı hesabı ekranı üzerinde çalıştım ve kullanıcıların kendi sahiplendirme ilanlarını düzenleyebildiği MVC akışına katkı sağladım.
 - **Mesajlaşma.** Sohbet listesi ve konuşma ekranlarının geliştirilmesine, ayrıca ilan üzerinden başlayan mesajlaşma ve sahiplendirme talebi akışlarına katkı sağladım.
 - **AI destekli sohbet.** Gemini entegrasyonunu geliştirdim ve sohbet modülünü uygulamaya ekledim.
-- **Ekip çalışması.** Geliştirme görevlerini ekip olarak Kanban tabanlı Agile çalışma düzeninde takip ettik.
+- **Ekip çalışması.** Kanban tabanlı Agile çalışma düzeninde geliştirme görevlerini Jira üzerinden takip ettik.
 
 [Katkı örnekleri](docs/contributions.md) ilan düzenleme, mesajlaşma ve sohbet modülünde yaptığım çalışmaları kullanıcı akışları üzerinden açıklar.
 
