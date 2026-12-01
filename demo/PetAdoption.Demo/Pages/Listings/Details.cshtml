@@ -1,0 +1,28 @@
+@page "/listings/{id:int}"
+@using PetAdoption.Demo.Pages.Listings
+@model DetailsModel
+@{
+    ViewData["Title"] = Model.Listing.Name;
+}
+
+<a asp-page="/Index">← İlanlara dön</a>
+<h1>@Model.Listing.Name</h1>
+<p class="metadata">@Model.Listing.SpeciesLabel · @Model.Listing.City</p>
+<p>@Model.Listing.Description</p>
+
+@if (Model.RequestId is string requestId)
+{
+    <p class="notice" role="status" id="request-confirmation">Talep alındı. Talep numarası <strong>#@requestId</strong>.</p>
+}
+
+<section class="panel request">
+    <h2>Sahiplendirme talebi gönder</h2>
+    <form method="post" asp-page="/Listings/Details" asp-route-id="@Model.Listing.Id">
+        <label asp-for="Message">Mesajın</label>
+        <textarea asp-for="Message" rows="5" required minlength="@DetailsModel.MinMessageLength"
+                  maxlength="@DetailsModel.MaxMessageLength" aria-describedby="message-hint message-error"></textarea>
+        <p id="message-hint" class="metadata">10–500 karakter. Demo için kişisel bilgi içermeyen bir örnek mesaj yaz.</p>
+        <span asp-validation-for="Message" id="message-error" role="alert"></span>
+        <button type="submit">Talebi gönder</button>
+    </form>
+</section>

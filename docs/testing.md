@@ -37,12 +37,26 @@ newman run tests/postman/PetAdoption.Soap.postman_collection.json
 | SOAP-01 | Var olan ilanı sorgula | `200`, XML yanıtında ilan kimliği ve adı |
 | SOAP-02 | Bulunmayan ilanı sorgula | `500`, XML içinde `soap:Client` kodu ve hata açıklaması. Bu senaryoda SOAP Fault beklenir. |
 
+## Sahiplendirme talebi
+
+[C# ve xUnit testleri](../tests/demo/AdoptionRequestTests.cs), formu ve SQLite kaydını ASP.NET Core test sunucusu üzerinden doğrular. Her test ayrı, geçici bir veritabanı kullanır.
+
+```shell
+dotnet test tests/demo/PetAdoption.Demo.Tests.csproj
+```
+
+| Kimlik | Senaryo | Beklenen sonuç |
+|---|---|---|
+| DEMO-01 | Geçerli mesajla talep gönder | Talep ilgili ilana kaydedilir. Detay sayfasında aynı talep numarası gösterilir. |
+| DEMO-02 | Boşluk, 9 veya 501 karakter gönder | Form doğrulama mesajı görünür ve SQLite’a kayıt eklenmez. |
+
 ## Koşum sonuçları
 
 | Hedef | Yöntem | Sonuç |
 |---|---|---|
 | Yerel ASP.NET Core demo | Newman ile REST koleksiyonu | API-01–API-07 geçti. 7 istek, 7 doğrulama, 0 hata. |
 | Yerel ASP.NET Core demo | Newman ile SOAP koleksiyonu | SOAP-01 ve SOAP-02 geçti. 2 istek, 2 doğrulama, 0 hata. |
+| Yerel ASP.NET Core demo, geçici SQLite | C# ve xUnit ile form entegrasyon testleri | DEMO-01 geçti. DEMO-02'nin üç geçersiz giriş koşumu geçti. |
 | Sentetik SQLite verisi | Bellek içi SQLite koşumu | SQL-01–SQL-03 geçti. Başlık güncellemesinin geri alındığı da doğrulandı. |
 | Grup uygulaması `2b7d9bc`, geçici SQLite | C#, xUnit ve headless Chrome, `Staging` | UI-01 geçti. Yeni ilan adı kayıttan ve sayfa yenilemesinden sonra göründü. |
 | Grup uygulaması `2b7d9bc`, geçici SQLite | Chrome mobil emülasyonu, `Staging` | MOB-01 iki ekran ölçüsünde geçti. İlan listesi ve detay ekranı beklendiği gibi açıldı. |

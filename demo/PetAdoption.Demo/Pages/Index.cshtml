@@ -1,0 +1,18 @@
+@page
+@{
+    ViewData["Title"] = "Sahiplendirme ilanları";
+}
+
+<h1>Sahiplendirme ilanları</h1>
+<p>Bir örnek ilanı açıp sahiplendirme talebi gönderebilirsin.</p>
+
+<div class="listings">
+    @foreach (var listing in DemoListings.All)
+    {
+        <article class="panel">
+            <p class="metadata">@listing.SpeciesLabel · @listing.City</p>
+            <h2><a asp-page="/Listings/Details" asp-route-id="@listing.Id">@listing.Name</a></h2>
+            <p>@listing.Description</p>
+        </article>
+    }
+</div>

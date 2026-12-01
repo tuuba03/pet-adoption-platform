@@ -43,13 +43,17 @@ flowchart LR
 
 ## Çalıştırılabilir örnek
 
-Bu repo, portföy için yazılmış küçük bir ASP.NET Core servisi, sentetik ilanlar ve bunlara yönelik test çalışmaları içerir. Grup uygulamasının tam kaynak kodu özel repoda bulunur. Yerel örnekte REST ile ilan listeleme, filtreleme ve detay sorgulama, SOAP ile de ilan sorgulama çalıştırılabilir.
+Portföy demosu, aynı sentetik ilanları web arayüzünde, REST API’de ve SOAP servisinde kullanır. Grup uygulamasının tam kaynak kodu özel repoda bulunur.
 
 **Gereksinim:** .NET 8 SDK ve çalışma zamanı.
 
 ```shell
 dotnet run --project demo/PetAdoption.Demo/PetAdoption.Demo.csproj -- --urls http://127.0.0.1:5080
 ```
+
+**Sahiplendirme akışı.** [Yerel ilan listesini](http://127.0.0.1:5080) aç, bir ilan seç ve örnek bir mesajla talep gönder. Razor Pages formu mesajı sunucuda doğrular, C# veri erişim kodu talebi SQLite’a kaydeder ve detay ekranı talep numarasını gösterir.
+
+Talep kayıtları varsayılan olarak demo projesindeki `App_Data/adoption-requests.db` dosyasında yerelde saklanır. `AdoptionRequests__DatabasePath` ortam değişkeniyle farklı bir dosya kullanabilirsin.
 
 | Yöntem | Adres | Davranış |
 |---|---|---|
@@ -60,9 +64,10 @@ dotnet run --project demo/PetAdoption.Demo/PetAdoption.Demo.csproj -- --urls htt
 
 ## Test ve doğrulama
 
-Son doğrulamada 7 REST, 2 SOAP, 3 SQLite ve 3 Selenium kontrolü geçti. REST ve SOAP yerel demo üzerinde, Selenium ise grup uygulamasının geçici veritabanıyla çalıştırıldı. [Koşum sonuçları](docs/testing.md#koşum-sonuçları)
+Portföyde 4 sahiplendirme formu, 7 REST, 2 SOAP, 3 SQLite ve 3 Selenium kontrolü doğrulandı. Selenium testleri grup uygulaması üzerinde geçici veritabanıyla çalıştırıldı. [Koşum sonuçları](docs/testing.md#koşum-sonuçları)
 
 - Postman’de [REST koleksiyonu](tests/postman/PetAdoption.Demo.postman_collection.json) listeleme, filtreleme ve ilan detayını, [SOAP koleksiyonu](tests/postman/PetAdoption.Soap.postman_collection.json) başarılı XML yanıtını ve SOAP Fault davranışını doğrular.
+- [Sahiplendirme talebi testleri](tests/demo/AdoptionRequestTests.cs), formun onayını ve SQLite kaydını aynı uçtan uca akışta kontrol eder.
 - [C# ve Selenium testleri](tests/ui/EditListingTests.cs) grup uygulamasında ilan düzenlemeyi ve iki mobil ekran ölçüsünde listeden ilan detayına geçişi kontrol eder.
 - [SQLite örneği](sql/README.md) ilan sahipliğini, kullanıcı başına ilan sayısını ve ilan başlığının güncellenmesini sentetik verilerle gösterir.
 - [LLM destekli test tasarımı](docs/llm-test-design.md) tür filtresi için önerilen üç sınır durumunun Postman senaryosuna nasıl dönüştürüldüğünü gösterir.

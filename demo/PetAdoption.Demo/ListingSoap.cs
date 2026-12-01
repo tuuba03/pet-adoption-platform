@@ -1,12 +1,14 @@
 using System.Xml;
 using System.Xml.Linq;
 
+namespace PetAdoption.Demo;
+
 internal static class ListingSoap
 {
     private static readonly XNamespace EnvelopeNamespace = "http://schemas.xmlsoap.org/soap/envelope/";
     private static readonly XNamespace ListingNamespace = "urn:pet-adoption:demo:listings";
 
-    public static async Task<IResult> GetListingAsync(HttpRequest request, PetListing[] listings)
+    public static async Task<IResult> GetListingAsync(HttpRequest request)
     {
         var settings = new XmlReaderSettings
         {
@@ -34,7 +36,7 @@ internal static class ListingSoap
             return Fault("Geçerli bir ilan kimliği gerekli.");
         }
 
-        var listing = Array.Find(listings, item => item.Id == id);
+        var listing = DemoListings.Find(id);
         return listing is null
             ? Fault("İlan bulunamadı.")
             : Reply(new XElement(ListingNamespace + "GetListingResponse",
